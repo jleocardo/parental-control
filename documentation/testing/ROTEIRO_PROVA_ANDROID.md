@@ -2,6 +2,7 @@
 
 Instale o APK da release `poc-android` no celular de teste.
 
+0. **Configurações restritas (Android 13+, APK fora da Play Store)**: ao ativar "Acesso ao uso" aparece "Acesso negado ao app". Isso é esperado. Feche o aviso, vá em Configurações > Apps > Controle Parental (ou botão "Abrir informações do app" na aba Permissões) > ⋮ > **Permitir configurações restritas**, confirme, e tente de novo. O mesmo vale para "Sobrepor a outros apps".
 1. **Permissões**: aba Permissões → conceder Acesso ao uso, Sobrepor a outros apps, Notificações, Ignorar otimização de bateria. Todos ficam verdes.
 2. **Apps**: aba Apps e uso → lista aparece com ícones.
 3. **Estatísticas**: use YouTube (ou outro) por 2–3 min, volte e puxe para atualizar. "Uso (sistema)" sobe.

@@ -10,6 +10,7 @@ class NativeBridge {
       Map<String, dynamic>.from(await _ch.invokeMethod('getPermissionStatus'));
 
   static Future<void> openUsageAccessSettings() => _ch.invokeMethod('openUsageAccessSettings');
+  static Future<void> openAppDetails() => _ch.invokeMethod('openAppDetails');
   static Future<void> openOverlaySettings() => _ch.invokeMethod('openOverlaySettings');
   static Future<void> requestNotifications() => _ch.invokeMethod('requestNotifications');
   static Future<void> requestIgnoreBatteryOptimizations() =>

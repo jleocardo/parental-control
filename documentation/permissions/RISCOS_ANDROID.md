@@ -11,6 +11,7 @@
 | 7 | **Abrir telas em segundo plano** é restrito desde o Android 10 e endurecido nas versões seguintes. | Tela de bloqueio pode não aparecer. | Bloqueio é janela de sobreposição (não Activity); com ela visível o app pode levar à tela inicial. |
 | 8 | **`QUERY_ALL_PACKAGES`** é restrita na Play. | Reprovação. | Usamos `<queries>` só para apps com ícone na tela inicial. |
 | 9 | **Distribuição fora da Play**: Google está exigindo verificação de desenvolvedor para instalação de APKs em aparelhos certificados (rollout por país em 2026). | APK de teste pode ser barrado. | Para testes: instalação via `adb install` ou fluxo avançado; para produção, conta de desenvolvedor verificada. |
+| 9b | **Configurações restritas** (Android 13+): app instalado fora da loja não pode receber Acesso ao uso/Sobreposição até o usuário liberar em Informações do app > ⋮ > Permitir configurações restritas. Confirmado no teste real. | Onboarding trava em APK de teste. | Card com passo a passo e atalho na aba Permissões. Some quando instalado pela Play Store. |
 | 10 | **Conteúdo dentro de apps** (ex.: vídeos no YouTube) não é visível. | — | Não prometer. Medimos apenas tempo por app. |
 | 11 | **Privacidade/LGPD** (dados de criança). | Legal. | Guardar só totais diários por app, 7 dias locais; nada de conteúdo, URL ou localização. |
 

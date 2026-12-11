@@ -46,6 +46,7 @@ class _PermissionsPageState extends State<PermissionsPage> with WidgetsBindingOb
           Text('${s['manufacturer']} ${s['model']} • Android SDK ${s['sdkInt']}',
               style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 8),
+          if (s['usageAccess'] != true && (s['sdkInt'] as int) >= 33) _restrictedSettingsCard(),
           _tile('Acesso ao uso', 'Ler estatísticas e identificar o app ativo. Obrigatória.',
               s['usageAccess'] == true, NativeBridge.openUsageAccessSettings),
           _tile('Sobrepor a outros apps', 'Exibir a tela de bloqueio sobre o app restrito. Obrigatória para restringir.',
@@ -65,6 +66,27 @@ class _PermissionsPageState extends State<PermissionsPage> with WidgetsBindingOb
       ),
     );
   }
+
+  /// Apps instalados fora da Play Store caem em "configurações restritas" (Android 13+):
+  /// o sistema mostra "Acesso negado ao app" ao tentar ativar Acesso ao uso / Sobreposição.
+  Widget _restrictedSettingsCard() => Card(
+        color: Colors.amber.shade50,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('Apareceu "Acesso negado ao app"?', style: TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 6),
+            const Text('O Android bloqueia essa permissão em apps instalados fora da Play Store. Para liberar:\n'
+                '1. Tente ativar "Acesso ao uso" uma vez (o aviso precisa aparecer antes).\n'
+                '2. Toque em "Abrir informações do app" abaixo.\n'
+                '3. Toque nos três pontos (⋮) no canto superior direito.\n'
+                '4. Escolha "Permitir configurações restritas" e confirme com PIN/digital.\n'
+                '5. Volte aqui e toque em "Conceder" no Acesso ao uso.'),
+            const SizedBox(height: 8),
+            OutlinedButton(onPressed: NativeBridge.openAppDetails, child: const Text('Abrir informações do app')),
+          ]),
+        ),
+      );
 
   Widget _tile(String title, String sub, bool ok, Future<void> Function() action) => Card(
         child: ListTile(

@@ -38,6 +38,7 @@ object NativeBridge {
             when (call.method) {
                 "getPermissionStatus" -> result.success(PermissionsManager.status(ctx))
                 "openUsageAccessSettings" -> { PermissionsManager.openUsageAccess(activity); result.success(null) }
+                "openAppDetails" -> { PermissionsManager.openAppDetails(activity); result.success(null) }
                 "openOverlaySettings" -> { PermissionsManager.openOverlay(activity); result.success(null) }
                 "requestNotifications" -> { PermissionsManager.requestNotifications(activity); result.success(null) }
                 "requestIgnoreBatteryOptimizations" -> { PermissionsManager.requestIgnoreBattery(activity); result.success(null) }

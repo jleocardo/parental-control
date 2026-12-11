@@ -49,6 +49,14 @@ object PermissionsManager {
 
     fun openUsageAccess(a: Activity) = a.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
 
+    /**
+     * Android 13+: apps instalados fora da loja têm "configurações restritas".
+     * O usuário precisa liberar em Informações do app > ⋮ > Permitir configurações restritas.
+     */
+    fun openAppDetails(a: Activity) = a.startActivity(
+        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${a.packageName}"))
+    )
+
     fun openOverlay(a: Activity) = a.startActivity(
         Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${a.packageName}"))
     )
