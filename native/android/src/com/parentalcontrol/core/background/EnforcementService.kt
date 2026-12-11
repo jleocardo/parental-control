@@ -110,7 +110,7 @@ class EnforcementService : Service() {
         val pkg = if (interactive) tracker.poll(now) else null
 
         // Registro de tempo próprio.
-        if (lastTick > 0 && lastPkg != null && lastPkg == pkg) {
+        if (lastTick > 0 && pkg != null && lastPkg == pkg) {
             recorded.add(pkg, (now - lastTick).coerceAtMost(5_000))
         }
         lastTick = now
